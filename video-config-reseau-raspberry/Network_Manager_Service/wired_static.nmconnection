@@ -1,0 +1,13 @@
+[connection]
+id=static_eth0_label
+type=ethernet
+interface-name=eth0
+autoconnect=true
+
+[ipv4]
+method=manual
+address1=192.168.3.8/24,192.168.3.1
+dns=8.8.8.8;1.1.1.1;
+
+[ipv6]
+method=ignore

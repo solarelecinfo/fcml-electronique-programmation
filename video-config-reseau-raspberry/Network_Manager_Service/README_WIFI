@@ -1,0 +1,43 @@
+Le service Network Manager gère la connectivité réseau des différentes interfaces sur le système Debian.
+Pour cela, il utilise l’interface graphique (UI) ou bien la console.
+
+!---------------------ETAPES DE CONFIGURATION WIFI AVEC NETWORKMANAGER---------------------------------------!
+A.On peut créer un profil WIFI automatiquement avec la commande:
+
+sudo nmcli device wifi connect "SSID" password "MOT_DE_PASSE"
+
+Cette commande :
+crée un profil réseau
+génère un UUID automatiquement
+enregistre la configuration
+
+Vérifier que le fichier est present sur : /etc/NetworkManager/system-connections/<nom_de_la_connexion>.nmconnection
+(Ne pas créer ce fichier à la main car il est plus simple avec l’aide de nmcli pour prévenir des erreurs.)
+
+
+B. Désactiver systemd-networkd (si utilisé)
+
+sudo systemctl stop systemd-networkd
+sudo systemctl disable systemd-networkd
+
+
+C. Désactiver dhcpcd (optionnel ancien service)
+
+sudo systemctl stop dhcpcd
+sudo systemctl disable dhcpcd
+
+
+D. Activer NetworkManager
+
+sudo systemctl enable NetworkManager
+sudo systemctl restart NetworkManager
+
+
+E. Vérification
+
+sudo nmcli device
+sudo nmcli connection show
+
+Revenir au Wi-Fi :
+sudo nmcli radio wifi on
+sudo nmcli device disconnect eth0

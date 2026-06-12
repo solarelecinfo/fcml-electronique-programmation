@@ -1,0 +1,8 @@
+[connection]
+id=eth0_dhcp_label
+type=ethernet
+interface-name=eth0
+autoconnect=true
+
+[ipv4]
+method=auto

@@ -1,0 +1,36 @@
+Le service Network Manager gère la connectivité réseau des différentes interfaces sur le système Debian.
+Pour cela, il utilise l’interface graphique (UI) ou bien la console.
+
+!---------------------ETAPES DE CONFIGURATION ETHERNET AVEC NETWORKMANAGER---------------------------------------!
+Forcer Ethernet actif + Wi-Fi coupé :
+sudo nmcli device connect eth0
+sudo nmcli radio wifi off
+
+
+B. Désactiver systemd-networkd (si utilisé)
+
+sudo systemctl stop systemd-networkd
+sudo systemctl disable systemd-networkd
+
+
+C. Désactiver dhcpcd (optionnel ancien service)
+
+sudo systemctl stop dhcpcd
+sudo systemctl disable dhcpcd
+
+
+D. Activer NetworkManager
+
+sudo systemctl enable NetworkManager
+sudo systemctl restart NetworkManager
+
+
+E. Vérification
+
+sudo nmcli device
+sudo nmcli connection show
+
+
+
+
+
